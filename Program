@@ -1,0 +1,105 @@
+import tkinter as tk
+
+root = tk.Tk()
+root.title("Modern Calculator")
+root.geometry("420x550")
+root.config(bg="#0d0d0d")
+root.resizable(False, False)
+
+display = tk.Entry(root, font=("Arial", 28), bg="#1a1a1a", fg="white",
+                   borderwidth=0, insertbackground="white", justify="right")
+display.pack(fill="both", ipadx=8, ipady=20, padx=15, pady=20)
+
+def click(value):
+    current = display.get()
+    display.delete(0, tk.END)
+    display.insert(0, current + value)
+
+def equals():
+    try:
+        result = eval(display.get())
+        display.delete(0, tk.END)
+        display.insert(0, str(result))
+    except:
+        display.delete(0, tk.END)
+        display.insert(0, "Error")
+
+def clear():
+    display.delete(0, tk.END)
+
+btn_font = ("Arial", 20)
+num_bg = "#262626"
+num_fg = "white"
+op_bg = "#ff9500"
+op_fg = "white"
+eq_bg = "#34c759"
+eq_fg = "white"
+
+def make_btn(parent, text, bg, fg, cmd):
+    return tk.Button(
+        parent,
+        text=text,
+        font=btn_font,
+        width=5,
+        height=2,
+        bg=bg,
+        fg=fg,
+        activebackground="#333333",
+        activeforeground="white",
+        bd=0,
+        command=cmd
+    )
+
+buttons = [
+    ['7', '8', '9', '÷'],
+    ['4', '5', '6', '×'],
+    ['1', '2', '3', '-'],
+    ['0', '.', '=', '+']
+]
+
+frame = tk.Frame(root, bg="#0d0d0d")
+frame.pack()
+
+for row in buttons:
+    row_frame = tk.Frame(frame, bg="#0d0d0d")
+    row_frame.pack()
+
+    for btn in row:
+
+        if btn == '÷':
+            button = make_btn(row_frame, btn, op_bg, op_fg,
+                              lambda t="/": click(t))
+
+        elif btn == '×':
+            button = make_btn(row_frame, btn, op_bg, op_fg,
+                              lambda t="*": click(t))
+
+        elif btn in ['+', '-']:
+            button = make_btn(row_frame, btn, op_bg, op_fg,
+                              lambda t=btn: click(t))
+
+        elif btn == '=':
+            button = make_btn(row_frame, btn, eq_bg, eq_fg, equals)
+
+        else:
+            button = make_btn(row_frame, btn, num_bg, num_fg,
+                              lambda t=btn: click(t))
+
+        button.pack(side="left", padx=8, pady=8)
+
+clear_btn = tk.Button(
+    root,
+    text="Clear",
+    font=("Arial", 20),
+    width=12,
+    height=2,
+    bg="#ff3b30",
+    fg="white",
+    activebackground="#cc2e26",
+    activeforeground="white",
+    bd=0,
+    command=clear
+)
+clear_btn.pack(pady=10)
+
+root.mainloop()
